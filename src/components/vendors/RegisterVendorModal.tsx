@@ -156,10 +156,12 @@ export const RegisterVendorModal: React.FC<RegisterVendorModalProps> = ({
               Mandatory Legal Documents Upload (NPWP, NIB, ISO, Bank Account)
             </h4>
             <div style={{
-              background: '#162032',
+              background: '#e0f2fe',
               padding: '12px',
               borderRadius: '6px',
-              border: '1px solid var(--border-color)',
+              border: '1px solid #bae6fd',
+              color: '#004797',
+              fontWeight: 600,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',

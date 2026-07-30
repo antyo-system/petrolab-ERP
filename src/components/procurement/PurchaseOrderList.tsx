@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShoppingBag, Plus, Printer, Truck, FileText, CheckCircle2 } from 'lucide-react';
+import { ShoppingBag, Plus, Printer, Truck, FileText } from 'lucide-react';
 import { PurchaseOrder } from '../../types/erp';
 
 interface PurchaseOrderListProps {
@@ -27,8 +27,8 @@ export const PurchaseOrderList: React.FC<PurchaseOrderListProps> = ({
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <div>
-          <h2 style={{ fontSize: '18px', color: 'var(--text-main)' }}>Purchase Orders (PO) Registry</h2>
-          <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Internal purchase orders issued to verified vendors & suppliers</p>
+          <h2 style={{ fontSize: '18px', color: '#0f172a' }}>Purchase Orders (PO) Registry</h2>
+          <p style={{ fontSize: '12px', color: '#64748b' }}>Internal purchase orders issued to verified vendors & suppliers</p>
         </div>
         <button className="btn btn-primary" onClick={onOpenCreatePO}>
           <Plus width={16} height={16} /> + Issue New PO
@@ -52,15 +52,15 @@ export const PurchaseOrderList: React.FC<PurchaseOrderListProps> = ({
           <tbody>
             {purchaseOrders.map(po => (
               <tr key={po.id} style={{ cursor: 'pointer' }} onClick={() => setSelectedPO(po)}>
-                <td style={{ fontWeight: 700, color: 'var(--accent-teal)' }}>{po.id}</td>
+                <td style={{ fontWeight: 700, color: '#004797' }}>{po.id}</td>
                 <td>
                   <div style={{ fontWeight: 600 }}>{po.vendorName}</div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-subtle)' }}>Terms: {po.paymentTerms}</div>
+                  <div style={{ fontSize: '11px', color: '#64748b' }}>Terms: {po.paymentTerms}</div>
                 </td>
                 <td>{po.issueDate}</td>
                 <td>{po.expectedDeliveryDate}</td>
                 <td>{po.prId || 'Direct PO'}</td>
-                <td style={{ fontWeight: 700, color: 'var(--accent-emerald)' }}>{formatCurrency(po.grandTotal)}</td>
+                <td style={{ fontWeight: 700, color: '#059669' }}>{formatCurrency(po.grandTotal)}</td>
                 <td>
                   <span className={`badge ${
                     po.status === 'fully_received' ? 'badge-emerald' :
@@ -88,16 +88,17 @@ export const PurchaseOrderList: React.FC<PurchaseOrderListProps> = ({
 
       {selectedPO && (
         <div style={{
-          background: 'var(--bg-card)',
+          background: '#ffffff',
           border: '1px solid var(--border-color)',
           borderRadius: 'var(--radius-md)',
           padding: '24px',
-          marginTop: '24px'
+          marginTop: '24px',
+          boxShadow: 'var(--shadow-sm)'
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
             <div>
-              <h3 style={{ fontSize: '18px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <ShoppingBag width={20} height={20} className="text-accent-teal" style={{ color: '#0ea5e9' }} />
+              <h3 style={{ fontSize: '18px', display: 'flex', alignItems: 'center', gap: '8px', color: '#004797' }}>
+                <ShoppingBag width={20} height={20} style={{ color: '#004797' }} />
                 Official Purchase Order Document: {selectedPO.id}
               </h3>
               <span className="badge badge-emerald" style={{ marginTop: '4px' }}>Status: {selectedPO.status}</span>
@@ -111,22 +112,22 @@ export const PurchaseOrderList: React.FC<PurchaseOrderListProps> = ({
           </div>
 
           <div className="grid-2" style={{ marginBottom: '20px' }}>
-            <div style={{ background: '#141d2e', padding: '16px', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
-              <h4 style={{ fontSize: '12px', color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '8px' }}>Buyer Information</h4>
-              <p style={{ fontWeight: 700, fontSize: '14px' }}>PT PETROLAB SERVICES</p>
-              <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Kawasan Industri & Laboratorium Analitik Indonesia</p>
-              <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Issued by: {selectedPO.createdByName}</p>
+            <div style={{ background: '#e0f2fe', padding: '16px', borderRadius: '8px', border: '1px solid #bae6fd' }}>
+              <h4 style={{ fontSize: '11px', color: '#004797', textTransform: 'uppercase', fontWeight: 800, marginBottom: '6px' }}>Buyer Information</h4>
+              <p style={{ fontWeight: 800, fontSize: '14px', color: '#0f172a' }}>PT PETROLAB SERVICES</p>
+              <p style={{ fontSize: '12px', color: '#475569' }}>Kawasan Industri & Laboratorium Analitik Indonesia</p>
+              <p style={{ fontSize: '12px', color: '#475569' }}>Issued by: {selectedPO.createdByName}</p>
             </div>
 
-            <div style={{ background: '#141d2e', padding: '16px', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
-              <h4 style={{ fontSize: '12px', color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '8px' }}>Vendor Supplier</h4>
-              <p style={{ fontWeight: 700, fontSize: '14px', color: 'var(--accent-teal)' }}>{selectedPO.vendorName}</p>
-              <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Issue Date: {selectedPO.issueDate}</p>
-              <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Expected Delivery: {selectedPO.expectedDeliveryDate}</p>
+            <div style={{ background: '#e0f2fe', padding: '16px', borderRadius: '8px', border: '1px solid #bae6fd' }}>
+              <h4 style={{ fontSize: '11px', color: '#004797', textTransform: 'uppercase', fontWeight: 800, marginBottom: '6px' }}>Vendor Supplier</h4>
+              <p style={{ fontWeight: 800, fontSize: '14px', color: '#004797' }}>{selectedPO.vendorName}</p>
+              <p style={{ fontSize: '12px', color: '#475569' }}>Issue Date: {selectedPO.issueDate}</p>
+              <p style={{ fontSize: '12px', color: '#475569' }}>Expected Delivery: {selectedPO.expectedDeliveryDate}</p>
             </div>
           </div>
 
-          <h4 style={{ fontSize: '13px', marginBottom: '10px', color: 'var(--text-muted)' }}>Ordered Items Breakdown</h4>
+          <h4 style={{ fontSize: '13px', marginBottom: '10px', color: '#64748b' }}>Ordered Items Breakdown</h4>
           <table className="data-table">
             <thead>
               <tr>
@@ -151,16 +152,16 @@ export const PurchaseOrderList: React.FC<PurchaseOrderListProps> = ({
           </table>
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '16px' }}>
-            <div style={{ width: '320px', background: '#162032', padding: '16px', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '4px' }}>
-                <span style={{ color: 'var(--text-muted)' }}>Subtotal:</span>
-                <span>{formatCurrency(selectedPO.subtotal)}</span>
+            <div style={{ width: '320px', background: '#f8fafc', padding: '16px', borderRadius: '8px', border: '1px solid #cbd5e1' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '6px', color: '#475569' }}>
+                <span>Subtotal:</span>
+                <span style={{ color: '#0f172a', fontWeight: 600 }}>{formatCurrency(selectedPO.subtotal)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '6px' }}>
-                <span style={{ color: 'var(--text-muted)' }}>PPN (11%):</span>
-                <span>{formatCurrency(selectedPO.taxAmount)}</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '6px', color: '#475569' }}>
+                <span>VAT / PPN (11%):</span>
+                <span style={{ color: '#0f172a', fontWeight: 600 }}>{formatCurrency(selectedPO.taxAmount)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '16px', fontWeight: 800, color: 'var(--accent-emerald)', borderTop: '1px solid var(--border-color)', paddingTop: '8px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '16px', fontWeight: 800, color: '#004797', borderTop: '1px solid #cbd5e1', paddingTop: '8px' }}>
                 <span>Grand Total:</span>
                 <span>{formatCurrency(selectedPO.grandTotal)}</span>
               </div>

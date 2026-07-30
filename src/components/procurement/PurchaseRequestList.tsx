@@ -77,8 +77,11 @@ export const PurchaseRequestList: React.FC<PurchaseRequestListProps> = ({
           display: flex;
           align-items: center;
           gap: 10px;
-          padding: 10px;
-          background: #141d2e;
+          padding: 8px 12px;
+          background: #e0f2fe;
+          border: 1px solid #bae6fd;
+          color: #004797;
+          font-weight: 600;
           border-radius: var(--radius-sm);
           font-size: 12px;
         }

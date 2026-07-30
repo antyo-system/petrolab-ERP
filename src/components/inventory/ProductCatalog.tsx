@@ -97,7 +97,8 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({ products, onOpen
             </p>
 
             <div style={{
-              background: '#162032',
+              background: '#f8fafc',
+              border: '1px solid #e2e8f0',
               padding: '12px',
               borderRadius: '8px',
               display: 'flex',
@@ -106,15 +107,15 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({ products, onOpen
               marginTop: 'auto'
             }}>
               <div>
-                <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Warehouse Stock</div>
-                <div style={{ fontSize: '15px', fontWeight: 800, color: product.stockQty <= product.minThreshold ? 'var(--danger-red)' : 'var(--accent-emerald)' }}>
+                <div style={{ fontSize: '11px', color: '#64748b', fontWeight: 600 }}>Warehouse Stock</div>
+                <div style={{ fontSize: '15px', fontWeight: 800, color: product.stockQty <= product.minThreshold ? '#dc2626' : '#059669' }}>
                   {product.stockQty} {product.unit}
                 </div>
               </div>
 
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Unit Price</div>
-                <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--accent-teal)' }}>
+                <div style={{ fontSize: '11px', color: '#64748b', fontWeight: 600 }}>Unit Price</div>
+                <div style={{ fontSize: '14px', fontWeight: 800, color: '#004797' }}>
                   {formatCurrency(product.unitPrice)}
                 </div>
               </div>
