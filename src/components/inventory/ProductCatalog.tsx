@@ -75,7 +75,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({ products, onOpen
               <img
                 src={product.image}
                 alt={product.name}
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#f8fafc', padding: '6px' }}
               />
               {product.badge && (
                 <span className="badge badge-cyan" style={{ position: 'absolute', top: '10px', left: '10px' }}>

@@ -24,7 +24,7 @@ export const INITIAL_PRODUCTS: PetrolabProduct[] = [
     unit: 'Pcs',
     unitPrice: 385000,
     badge: 'Lab Essential',
-    image: 'https://images.unsplash.com/photo-1583912267670-6575924760a3?auto=format&fit=crop&w=600&q=80'
+    image: '/images/syringe.png'
   },
   {
     id: 'prod-02',
@@ -124,7 +124,7 @@ export const INITIAL_PRODUCTS: PetrolabProduct[] = [
     minThreshold: 10,
     unit: 'Rolls',
     unitPrice: 320000,
-    image: 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80'
+    image: '/images/hose.png'
   }
 ];
 
