@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, FileText, FlaskConical, Phone, Mail, Clock } from 'lucide-react';
+import { Search, FileText, FlaskConical, Phone, Mail, Clock, Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { ActiveTab } from '../../types/erp';
 
 interface NavbarProps {
@@ -7,13 +7,17 @@ interface NavbarProps {
   setActiveTab: (tab: ActiveTab) => void;
   searchQuery: string;
   setSearchQuery: (query: string) => void;
+  isSidebarCollapsed: boolean;
+  onToggleSidebar: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeTab,
   setActiveTab,
   searchQuery,
-  setSearchQuery
+  setSearchQuery,
+  isSidebarCollapsed,
+  onToggleSidebar
 }) => {
   const getTabTitle = () => {
     switch (activeTab) {
@@ -79,6 +83,26 @@ export const Navbar: React.FC<NavbarProps> = ({
           display: flex;
           align-items: center;
           gap: 12px;
+        }
+
+        .sidebar-toggle-nav-btn {
+          background: #e0f2fe;
+          color: #004797;
+          border: 1px solid #bae6fd;
+          border-radius: var(--radius-sm);
+          width: 34px;
+          height: 34px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.2s;
+          margin-right: 4px;
+        }
+
+        .sidebar-toggle-nav-btn:hover {
+          background: #004797;
+          color: #ffffff;
         }
 
         .logo-symbol {
@@ -235,6 +259,14 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Main Clean White Navbar */}
       <div className="main-navbar">
         <div className="brand-container">
+          <button
+            className="sidebar-toggle-nav-btn"
+            onClick={onToggleSidebar}
+            title={isSidebarCollapsed ? "Unhide Navigation Sidebar" : "Hide Navigation Sidebar"}
+          >
+            {isSidebarCollapsed ? <PanelLeftOpen width={18} height={18} /> : <PanelLeftClose width={18} height={18} />}
+          </button>
+
           <div className="logo-symbol">
             <FlaskConical width={20} height={20} />
           </div>

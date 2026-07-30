@@ -37,6 +37,7 @@ import {
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
   const [searchQuery, setSearchQuery] = useState('');
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   // Main state stores
   const [products] = useState(INITIAL_PRODUCTS);
@@ -62,9 +63,12 @@ export const App: React.FC = () => {
   const [isRegisterVendorOpen, setIsRegisterVendorOpen] = useState(false);
 
   // Handlers
+  const handleToggleSidebar = () => {
+    setIsSidebarCollapsed(!isSidebarCollapsed);
+  };
+
   const handleAddPR = (newPR: PurchaseRequest) => {
     setPurchaseRequests([newPR, ...purchaseRequests]);
-    // Also create document record in Vault
     setArchivedDocuments([
       {
         id: `doc-${Date.now()}`,
@@ -134,7 +138,6 @@ export const App: React.FC = () => {
     if (hasDiscrepancy && discrepancyData) {
       setDiscrepancies([discrepancyData, ...discrepancies]);
     }
-    // Update PO status
     setPurchaseOrders(purchaseOrders.map(po => {
       if (po.id === newRecord.poNumber) {
         return {
@@ -144,7 +147,6 @@ export const App: React.FC = () => {
       }
       return po;
     }));
-    // Vault log
     setArchivedDocuments([
       {
         id: `doc-${Date.now()}`,
@@ -207,6 +209,8 @@ export const App: React.FC = () => {
         pendingPRCount={pendingPRCount}
         pendingDOCount={pendingDOCount}
         openDiscrepanciesCount={openDiscrepanciesCount}
+        isCollapsed={isSidebarCollapsed}
+        onToggleCollapse={handleToggleSidebar}
       />
 
       <main className="main-content">
@@ -215,6 +219,8 @@ export const App: React.FC = () => {
           setActiveTab={setActiveTab}
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
+          isSidebarCollapsed={isSidebarCollapsed}
+          onToggleSidebar={handleToggleSidebar}
         />
 
         <div className="content-body">
